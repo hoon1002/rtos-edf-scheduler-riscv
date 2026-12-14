@@ -6,6 +6,7 @@ EDF(Earliest Deadline First)로 바꾼 버전입니다.
 ## 파일
 - `edf_setA.c`: 태스크 세트 A (주기 59/45/37/33틱, 실행 12/14/8/2틱)
 - `edf_setB.c`: 태스크 세트 B (주기 80/40/20/10틱, 실행 28/8/4/2틱)
+- `edf_setC.c`: 태스크 세트 C (주기 47/37/23/17틱, 실행 6/7/7/6틱, 주기가 서로 배수가 아님)
 
 두 파일은 main의 `create_task` 4줄만 다릅니다.
 
@@ -24,11 +25,12 @@ EDF(Earliest Deadline First)로 바꾼 버전입니다.
    - Interrupt clobbered sp, ra, or bad return
    - Interrupt clobbered a register
    - Interrupt handler executed too long
-4. File > Open으로 `edf_setA.c`(또는 `edf_setB.c`)를 불러오고 **Compile and Load (F5)**를 누릅니다.
+4. File > Open으로 `edf_setA.c`(또는 `edf_setB.c`, `edf_setC.c`)를 불러오고 **Compile and Load (F5)**를 누릅니다.
 5. **Continue (F3)**로 실행합니다. JTAG UART에 태스크 START/END 로그가, VGA 화면에 실행 그래프가 나옵니다.
 
 ## 확인 결과 (2026-12-13)
 - 세트 A: 178틱까지 마감 놓침(MISS) 0번
 - 세트 B: 238틱까지 마감 놓침(MISS) 0번
+- 세트 C (2026-12-14, 주기 47/37/23/17로 서로 배수가 아님, U ≈ 0.974): 264틱까지 마감 놓침(MISS) 0번
 
 확인은 실행을 멈춘 뒤 Memory 탭에서 `tcb`로 이동해 각 태스크의 miss 칸을 읽는 방식으로 했습니다.
